@@ -120,14 +120,18 @@
           "Verify ETT depth in cm at lip or teeth every shift and confirm clean, tension-free fixation.",
           "Maintain head-of-bed elevation at 30 to 45 degrees unless clinically contraindicated (e.g., spine instability, severe shock).",
           "Check cuff pressure with a calibrated manometer (target 20 to 30 cmH2O); finger palpation does not qualify as Yes.",
-          "Keep ventilator circuit free of condensate loops, date HME filters, keep suction canister under 2/3 full, and stock oral care kit at bedside.",
+          "Keep ventilator circuit free of condensate loops, date HME filters, keep suction canister under 2/3 full, and stock oral care kit at bedside. Do not change ventilator circuits routinely; replace only when visibly soiled or malfunctioning.",
           "Suction only for clinical indications (coarse secretions, rising peak pressure, desaturation, sawtooth flow waveform) using catheter <= 50% ETT ID, sterile single-use technique, shallow depth, and < 15 seconds per pass.",
-          "Perform mechanical toothbrushing q6-8h with sterile or HICC-approved water and clear oropharyngeal secretions before cuff checks or turning.",
-          "Suction Flushing & Water Safety: Never dip a used suction catheter into a stock bottle. Use single-use sterile 0.9% saline ampoules or a poured single-use cup per episode; discard opened capped flush bottles at 24 hours (labeled with date/time). Avoid routine saline instillation (lavage) down the ETT.",
+          "Perform mechanical toothbrushing per q6-8h schedule (local HICC SOP) with sterile or HICC-approved water and clear oropharyngeal secretions before cuff checks or turning; SHEA/IDSA/APIC 2022 specifies daily mechanical toothbrushing without routine oral chlorhexidine.",
+          "Suction Flushing & Water Safety: Never dip a used suction catheter into a stock bottle. Use single-use sterile 0.9% saline ampoules or a poured single-use cup per episode; apply 24-hour discard for opened capped flush bottles (local HICC SOP, labeled with date/time). Avoid routine saline instillation (lavage) down the ETT.",
           "Open vs. Closed Suctioning: Prefer closed in-line suction for high PEEP (>= 8-10 cmH2O), high FiO2 (>= 0.60), airborne/droplet pathogens (e.g., pulmonary TB, influenza), or frequent suctioning (> 6/day). Do not change closed suction systems routinely every 24 hours; replace only when visibly soiled, malfunctioning, or per manufacturer-validated interval.",
-          "Suspected Blocked Tube Rescue: Call for senior help and airway trolley; switch to 100% FiO2 and disconnect ventilator to hand-bag with BVM; attempt lubricated suction catheter passage and check for kinking or biting; if catheter cannot pass and ventilation fails, deflate cuff, extubate immediately, and support with BVM or supraglottic airway."
+          "Suspected Blocked Tube / High Pressure Rescue: Call for senior help and airway trolley; increase FiO2 to 100%. If stable, perform a brief inspiratory hold (high Ppeak with normal Pplat = resistance/obstruction vs. high Pplat = compliance/pneumothorax) and check for kinking, biting, or wet HME. If acutely desaturating, hypotensive, or failing to deliver tidal volume, disconnect briefly from the ventilator (to exclude circuit/machine failure and relieve any auto-PEEP) and connect a self-inflating bag with O2 and PEEP valve. Attempt lubricated suction catheter passage; if complete obstruction persists with no ventilation/EtCO2, deflate cuff, extubate, and support with BVM or supraglottic airway."
         ],
-        "scoringNotes": "Mark Equip N/A if a required tool (e.g., cuff manometer, correctly sized catheter, soft toothbrush) is unavailable on the unit. Mark Contraindicated only when a documented clinical exception applies."
+        "scoringNotes": "Mark Equip N/A if a required tool (e.g., cuff manometer, correctly sized catheter, soft toothbrush) is unavailable on the unit. Mark Contraindicated only when a documented clinical exception applies.",
+        "references": [
+          "SHEA/IDSA/APIC 2022 Update: Strategies to prevent VAP/VAE (Klompas et al., ICHE 2022)",
+          "AARC Clinical Practice Guidelines on Endotracheal Suctioning"
+        ]
       }
     },
     {
@@ -186,13 +190,18 @@
         "goal": "Prevent central line-associated bloodstream infection (CLABSI) and mechanical insertion complications.",
         "rules": [
           "Review central venous access daily during rounds and document active clinical necessity or place a removal order.",
-          "Inspect transparent dressing for integrity, dryness, and date; replace immediately if damp, loose, or visibly soiled.",
+          "Inspect transparent dressing for integrity, dryness, and date. Replace transparent dressings every 5-7 days and gauze dressings every 2 days (or sooner if damp, loose, or soiled).",
+          "CHG-impregnated dressings are recommended as an essential practice for patients >2 months old (local supply/SOP dependent).",
           "Visually inspect and palpate through intact dressing for tenderness, erythema, purulence, or swelling.",
-          "Keep all needleless connectors/ports capped and clean; scrub the hub with 70% alcohol or CHG before every access.",
+          "Keep all needleless connectors/ports capped and clean. Scrub the hub for 5-15 seconds with 70% alcohol or CHG and allow to air dry before every access.",
           "During insertion, use real-time ultrasound, full maximal sterile barrier precautions, and 2% CHG-alcohol allowed to dry completely before puncture.",
           "Confirm catheter tip position and rule out pneumothorax or malposition via CXR or bedside ultrasound before routine use."
         ],
-        "scoringNotes": "Mark Equip N/A if USG probe cover, CHG prep, or sterile full-body drape is unavailable. Mark Contraindicated if a documented patient factor precludes an element (e.g., CHG allergy)."
+        "scoringNotes": "Mark Equip N/A if USG probe cover, CHG prep, or sterile full-body drape is unavailable. Mark Contraindicated if a documented patient factor precludes an element (e.g., CHG allergy).",
+        "references": [
+          "SHEA/IDSA/APIC 2022 Update: Strategies to prevent CLABSI (Buetti et al., ICHE 2022)",
+          "CDC/HICPAC Guidelines for the Prevention of Intravascular Catheter-Related Infections (2011)"
+        ]
       }
     },
     {
@@ -252,11 +261,17 @@
         "rules": [
           "Confirm a valid daily clinical indication (e.g., acute urinary retention, strict hourly output in critical illness, perioperative use, stage 3-4 sacral ulcer healing).",
           "Maintain an unbroken closed drainage system; never disconnect catheter from tubing for routine sampling.",
+          "For urine sampling, aspirate from the disinfected needleless sampling port; never disconnect the drainage bag.",
           "Position drainage bag below bladder level and off the floor at all times, with unobstructed downward flow and no dependent loops.",
           "Secure catheter to thigh or lower abdomen to prevent meatal traction and urethral erosion.",
+          "Perform routine daily meatal care with soap and water (avoid routine antiseptic cleansing).",
           "Use strict aseptic technique, single-use sterile lubricant, smallest effective French size, and inflate balloon only after confirmed urine return."
         ],
-        "scoringNotes": "Mark Equip N/A if securement devices or single-use sterile lubricant packets are out of stock. Mark Contraindicated only for documented urologic or surgical exceptions."
+        "scoringNotes": "Mark Equip N/A if securement devices or single-use sterile lubricant packets are out of stock. Mark Contraindicated only for documented urologic or surgical exceptions.",
+        "references": [
+          "SHEA/IDSA/APIC 2022/2023 Update: Strategies to prevent CAUTI (Patel et al., ICHE 2023)",
+          "CDC/HICPAC Guideline for Prevention of CAUTI (2009)"
+        ]
       }
     },
     {
@@ -312,15 +327,19 @@
         ]
       },
       "standardCard": {
-        "goal": "Keep blood culture contamination below 3% and maximize pathogen yield through standardized collection.",
+        "goal": "Keep blood culture contamination below 3% (best-practice target <= 1%) and maximize pathogen yield through standardized collection.",
         "rules": [
           "Stock procedure trolleys with pre-assembled blood culture kits, in-date 2% CHG-alcohol swabs, 70% alcohol wipes, and paired aerobic/anaerobic bottles.",
           "Draw blood cultures by fresh peripheral venipuncture; use an existing central line only when paired peripheral + line cultures are ordered for CRBSI evaluation.",
-          "Scrub skin with 2% CHG-alcohol and allow full air-drying (30 seconds) with zero re-palpation of the puncture site.",
+          "Scrub skin with 2% CHG-alcohol and allow full air-drying (30 seconds) with zero re-palpation of the puncture site. If povidone-iodine is used due to CHG allergy, allow 1.5-2 minutes to dry completely.",
           "Remove plastic flip-caps and scrub bottle rubber septa with 70% alcohol; allow to dry before inoculating.",
           "Inoculate 8 to 10 mL per adult bottle (16 to 20 mL per set) and collect 2 sets from separate sites when clinically indicated."
         ],
-        "scoringNotes": "Mark Contraindicated for C1 in Mode B if a paired catheter-blood draw is explicitly ordered for suspected CRBSI, or for C4 in pediatric/low-weight patients."
+        "scoringNotes": "Mark Contraindicated for C1 in Mode B if a paired catheter-blood draw is explicitly ordered for suspected CRBSI, or for C4 in pediatric/low-weight patients.",
+        "references": [
+          "CLSI M47: Principles and Procedures for Blood Cultures (2nd Ed.)",
+          "IDSA/ASM Guide to Utilization of the Microbiology Laboratory for Diagnosis of Infectious Diseases"
+        ]
       }
     },
     {
@@ -382,9 +401,14 @@
           "Keep transport monitors and syringe/infusion pumps docked and charged between transfers.",
           "Maintain a sealed, checked emergency airway bag (self-inflating bag, masks, laryngoscope, suction, rescue drugs) on the transfer trolley.",
           "Confirm receiving unit or imaging suite readiness before leaving the ward to avoid corridor delays.",
+          "Maintain continuous monitoring during transit (at minimum ECG, SpO2, and NIBP/arterial line as indicated, plus waveform capnography/EtCO2 for intubated patients).",
           "Secure all IV lines, ETTs, chest tubes, and drains prior to bed-to-trolley transfer, match escort clinical level to acuity, and perform structured SBAR handover on arrival."
         ],
-        "scoringNotes": "Mark Equip N/A if transport monitors, cylinders, or laminated checklists are unavailable on the ward. Mark Contraindicated only for time-critical emergency transfers where a documented exception applies."
+        "scoringNotes": "Mark Equip N/A if transport monitors, cylinders, or laminated checklists are unavailable on the ward. Mark Contraindicated only for time-critical emergency transfers where a documented exception applies.",
+        "references": [
+          "SCCM/ACCM Guidelines for the Inter- and Intrahospital Transport of Critically Ill Patients (Warren et al., Crit Care Med 2004)",
+          "Institutional / NABH Transfer SOPs"
+        ]
       }
     },
     {
@@ -442,13 +466,17 @@
       "standardCard": {
         "goal": "Sustain point-of-care alcohol-based hand rub (ABHR) availability and adherence to the WHO 5 Moments.",
         "rules": [
-          "Ensure a functional, in-date ABHR dispenser (>20% full) is mounted within arm's reach at every patient care point.",
+          "Ensure a functional, in-date ABHR dispenser (>20% full; local ward supply proxy; WHO requires functional, non-empty dispensers) is mounted within arm's reach at every patient care point.",
           "Keep ward sinks stocked with liquid soap and single-use paper towels for visibly soiled hands or spore-forming pathogens.",
           "Perform Moment 1 (before touching a patient) and Moment 2 (before clean/aseptic procedures).",
           "Perform Moment 3 (after body fluid exposure risk), Moment 4 (after touching a patient), and Moment 5 (after touching patient surroundings).",
           "Rub with adequate ABHR volume for 20 to 30 seconds until dry (or wash with soap and water for 40 to 60 seconds), keeping bare below elbows and changing gloves between patients."
         ],
-        "scoringNotes": "In Mode B, if an observed encounter did not include one of the moment groups (e.g., only a Moment 1/2 opportunity was observed), mark the non-applicable group Contraindicated or observe a full bedside interaction."
+        "scoringNotes": "In Mode B, if an observed encounter did not include one of the moment groups (e.g., only a Moment 1/2 opportunity was observed), mark the non-applicable group Contraindicated or observe a full bedside interaction. Using Contraindicated here is strictly a denominator convention meaning \"not observed\" (not a clinical contraindication).",
+        "references": [
+          "WHO Guidelines on Hand Hygiene in Health Care (2009)",
+          "SHEA/IDSA/APIC 2022/2023 Update: Hand Hygiene (Glowicz et al., ICHE 2023)"
+        ]
       }
     }
   ]
