@@ -963,3 +963,29 @@ body {
 .legend-dot.no { background: var(--no-solid); }
 .legend-dot.na { background: var(--na-solid); }
 .legend-dot.ci { background: var(--ci-solid); }
+
+.std-refs {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.std-refs h4 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin: 0 0 6px;
+}
+
+.std-refs-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.std-refs-list li {
+  margin-bottom: 3px;
+}

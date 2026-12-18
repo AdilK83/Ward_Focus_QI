@@ -546,6 +546,25 @@
       el.stdModalBody.appendChild(notes);
     }
 
+    if (Array.isArray(sc.references) && sc.references.length > 0) {
+      const refsWrap = document.createElement("div");
+      refsWrap.className = "std-refs";
+
+      const refsHeading = document.createElement("h4");
+      refsHeading.textContent = "References";
+      refsWrap.appendChild(refsHeading);
+
+      const refsList = document.createElement("ul");
+      refsList.className = "std-refs-list";
+      sc.references.forEach((ref) => {
+        const li = document.createElement("li");
+        li.textContent = ref;
+        refsList.appendChild(li);
+      });
+      refsWrap.appendChild(refsList);
+      el.stdModalBody.appendChild(refsWrap);
+    }
+
     el.standardModal.classList.remove("hidden");
   }
 
