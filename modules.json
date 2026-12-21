@@ -70,7 +70,8 @@
             },
             {
               "id": "C4",
-              "text": "Circuit patent (HME dated/humidifier filled, no loops) and suction jar (<2/3 full, dated) + oral kit at bedside"
+              "text": "Circuit patent (HME dated/humidifier filled, no loops) and suction jar (<2/3 full, dated) + oral kit at bedside",
+              "subItems": ["Circuit/HME", "Suction jar", "Oral kit"]
             }
           ]
         },
@@ -165,7 +166,8 @@
             },
             {
               "id": "C4",
-              "text": "All ports capped/clean and 70% alcohol or CHG hub swabs stocked at bedside"
+              "text": "All ports capped/clean and 70% alcohol or CHG hub swabs stocked at bedside",
+              "subItems": ["Ports capped/clean", "Hub swabs stocked"]
             }
           ]
         },
@@ -488,7 +490,8 @@
               },
               {
                 "id": "C4",
-                "text": "No gloved cross-use across patients and bare-below-elbows maintained"
+                "text": "No gloved cross-use across patients and bare-below-elbows maintained",
+                "subItems": ["Gloved cross-use", "Bare below elbows"]
               }
             ],
             "contraindicatedLabel": "Not Obs"

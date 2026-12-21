@@ -45,6 +45,7 @@
     shiftManuallySetAt: 0,
     role: null,
     checks: { C1: null, C2: null, C3: null, C4: null },
+    subItemTags: {},
     barrier: null,
     freeNote: "",
     paperBackupMode: false,
@@ -690,10 +691,68 @@
 
       card.appendChild(header);
       card.appendChild(optionsRow);
+
+      if (Array.isArray(check.subItems) && check.subItems.length > 0) {
+        const wrap = document.createElement("div");
+        wrap.className = "subitem-tags-wrap hidden";
+        wrap.dataset.checkId = check.id;
+
+        const label = document.createElement("span");
+        label.className = "subitem-tags-label";
+        label.textContent = "Which item failed? (optional 1-tap tag)";
+        wrap.appendChild(label);
+
+        const chipsRow = document.createElement("div");
+        chipsRow.className = "subitem-chips";
+
+        check.subItems.forEach((itemLabel) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "subitem-chip";
+          chip.dataset.checkId = check.id;
+          chip.dataset.subItem = itemLabel;
+          chip.textContent = itemLabel;
+          chip.setAttribute("aria-pressed", "false");
+          chip.addEventListener("click", () => {
+            if (!state.subItemTags[check.id]) {
+              state.subItemTags[check.id] = new Set();
+            }
+            if (state.subItemTags[check.id].has(itemLabel)) {
+              state.subItemTags[check.id].delete(itemLabel);
+            } else {
+              state.subItemTags[check.id].add(itemLabel);
+            }
+            syncChecksDOMState();
+            syncSubItemTagsIntoNote();
+          });
+          chipsRow.appendChild(chip);
+        });
+
+        wrap.appendChild(chipsRow);
+        card.appendChild(wrap);
+      }
+
       el.checksContainer.appendChild(card);
     });
 
     syncChecksDOMState();
+  }
+
+  function syncSubItemTagsIntoNote() {
+    const parts = [];
+    ["C1", "C2", "C3", "C4"].forEach((id) => {
+      const set = state.subItemTags[id];
+      if (set && set.size > 0 && BARRIER_TRIGGER_STATES.has(state.checks[id])) {
+        parts.push(`${id}: ${Array.from(set).join(", ")}`);
+      }
+    });
+    const prefix = parts.length > 0 ? `[${parts.join("; ")}] ` : "";
+    const stripped = state.freeNote.replace(/^\[(?:C[1-4]: [^\]]+)\]\s*/, "");
+    const nextNote = (prefix + stripped).slice(0, 140);
+    state.freeNote = nextNote;
+    el.freeNote.value = nextNote;
+    el.noteCounter.textContent = `${state.freeNote.length} / 140`;
+    updatePhiWarningUI();
   }
 
   function syncChecksDOMState() {
@@ -705,6 +764,29 @@
       btn.classList.toggle("selected", isSelected);
       btn.setAttribute("aria-checked", String(isSelected));
     });
+
+    let tagsCleared = false;
+    const tagWraps = el.checksContainer.querySelectorAll(".subitem-tags-wrap");
+    tagWraps.forEach((wrap) => {
+      const checkId = wrap.dataset.checkId;
+      const show = BARRIER_TRIGGER_STATES.has(state.checks[checkId]);
+      wrap.classList.toggle("hidden", !show);
+      if (!show && state.subItemTags[checkId] && state.subItemTags[checkId].size > 0) {
+        state.subItemTags[checkId].clear();
+        tagsCleared = true;
+      }
+      const chips = wrap.querySelectorAll(".subitem-chip");
+      chips.forEach((chip) => {
+        const active = Boolean(
+          state.subItemTags[checkId] && state.subItemTags[checkId].has(chip.dataset.subItem)
+        );
+        chip.classList.toggle("selected", active);
+        chip.setAttribute("aria-pressed", String(active));
+      });
+    });
+    if (tagsCleared) {
+      syncSubItemTagsIntoNote();
+    }
 
     const answered = Object.values(state.checks).filter((v) => v !== null).length;
     el.checksProgress.textContent = `${answered} / 4`;
@@ -805,6 +887,7 @@
 
   function resetChecksOnly() {
     state.checks = { C1: null, C2: null, C3: null, C4: null };
+    state.subItemTags = {};
     state.barrier = null;
     state.freeNote = "";
     el.freeNote.value = "";
