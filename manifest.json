@@ -1,0 +1,11 @@
+{
+  "name": "Ward Focus-Cycle QI Tracker",
+  "short_name": "Ward QI",
+  "description": "Fast, zero-PHI bedside quality improvement and infection control audit tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F766E",
+  "orientation": "portrait"
+}

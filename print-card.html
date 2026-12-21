@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ward Focus-Cycle QI — Dynamic Bedside Print Card</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      padding: 8px 14px;
+      background: #0F172A;
+      color: #ffffff;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 9pt;
+    }
+    .no-print-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .no-print select, .no-print button {
+      background: #ffffff;
+      color: #0F172A;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 8.8pt;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media screen {
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 14px auto;
+        padding: 10mm;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      html, body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; border: none; display: flex; flex-direction: column; }
+      .sheet.page-2 { break-before: page; page-break-before: always; }
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    .p1-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #111111;
+      margin-bottom: 6px;
+    }
+    .p1-kicker { font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
+    .p1-title { font-size: 13pt; font-weight: 800; margin: 2px 0 4px; }
+    .p1-goal { background: #f3f4f6; border: 1px solid #d1d5db; border-left: 3px solid #111111; padding: 4px 7px; font-size: 8pt; }
+    .pin-box {
+      border: 1.5px solid #111111;
+      background: #f9fafb;
+      padding: 6px 10px;
+      min-width: 28mm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pin-label { font-size: 7pt; font-weight: 700; text-transform: uppercase; color: #374151; }
+    .pin-value { font-size: 15pt; font-weight: 900; font-family: ui-monospace, monospace; letter-spacing: 0.08em; margin: 4px 0 2px; }
+    .pin-hint { font-size: 6.8pt; color: #4b5563; }
+    .modes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+    .mode-card { border: 1px solid #9ca3af; padding: 5px 7px; }
+    .mode-card-header { display: flex; justify-content: space-between; border-bottom: 1.25px solid #111111; padding-bottom: 2px; margin-bottom: 4px; font-weight: 800; font-size: 8.2pt; text-transform: uppercase; }
+    .submode-heading { font-size: 7.8pt; font-weight: 800; background: #f3f4f6; border-left: 2.5px solid #111111; padding: 1.5px 5px; margin: 4px 0 3px; }
+    .check-list { list-style: none; padding: 0; margin: 0; }
+    .check-list li { display: grid; grid-template-columns: 20px 1fr; gap: 4px; margin-bottom: 2.5px; font-size: 7.8pt; }
+    .check-id { font-weight: 800; font-family: ui-monospace, monospace; background: #f3f4f6; border: 1px solid #d1d5db; text-align: center; font-size: 7.2pt; }
+    .section-title { font-size: 8.2pt; font-weight: 800; text-transform: uppercase; border-bottom: 1.25px solid #111111; padding-bottom: 1.5px; margin-bottom: 4px; }
+    .rules-list { padding-left: 15px; margin-bottom: 6px; }
+    .rules-list li { font-size: 7.8pt; margin-bottom: 2px; }
+    .scoring-box { border: 1px solid #9ca3af; padding: 5px 7px; margin-bottom: 5px; }
+    .scoring-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin-bottom: 3px; font-size: 7.7pt; }
+    .zero-phi-strip { background: #111111; color: #ffffff; font-size: 7.3pt; font-weight: 700; padding: 3px 6px; margin-top: 3px; }
+    .refs-box { border-top: 1px solid #9ca3af; padding-top: 3px; font-size: 7.2pt; color: #374151; margin-top: auto; }
+    .sheet-footer { border-top: 1.25px solid #111111; padding-top: 3px; margin-top: 4px; display: flex; justify-content: space-between; font-size: 7.3pt; font-weight: 700; color: #374151; }
+    .tally-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.4pt; margin-top: 5px; }
+    .tally-table th, .tally-table td { border: 0.9px solid #4b5563; padding: 1.5px 3px; text-align: center; }
+    .tally-table thead th { background: #e5e7eb; font-weight: 800; font-size: 7pt; border-color: #111111; }
+    .tally-table tbody tr { height: 8.3mm; }
+    .legend-bar { border: 1px solid #9ca3af; background: #f3f4f6; padding: 4px 7px; margin-top: 5px; font-size: 7.3pt; }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <span><strong>Single-Source Bedside Card Generator</strong> (reads live <code>modules.json</code>)</span>
+    <div class="no-print-controls">
+      <label for="card-module-select">Module:</label>
+      <select id="card-module-select"></select>
+      <button type="button" onclick="window.print()">Print A4 Card + Tally</button>
+    </div>
+  </div>
+
+  <section class="sheet page-1" id="page-1"></section>
+  <section class="sheet page-2" id="page-2"></section>
+
+  <script>
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const res = await fetch("./modules.json");
+      const config = await res.json();
+      if (config.endpointUrl && navigator.onLine) {
+        try {
+          const liveRes = await fetch(config.endpointUrl, { method: "GET", redirect: "follow" });
+          if (liveRes.ok) {
+            const liveData = await liveRes.json();
+            if (liveData && liveData.status === "ok" && liveData.config) {
+              const lc = liveData.config;
+              if (lc.activeModuleId) config.activeModuleId = lc.activeModuleId;
+              if (lc.activePhase) config.activePhase = lc.activePhase;
+              if (lc.phaseSchedule) {
+                config.phaseSchedule = Object.assign({}, config.phaseSchedule || {}, lc.phaseSchedule);
+              }
+            }
+          }
+        } catch {
+          // Fallback silently to modules.json
+        }
+      }
+      const select = document.getElementById("card-module-select");
+
+      config.modules.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.id} — ${m.shortName}`;
+        select.appendChild(opt);
+      });
+
+      const initialId = params.get("module") || config.activeModuleId || config.modules[0].id;
+      select.value = config.modules.some((m) => m.id === initialId) ? initialId : config.modules[0].id;
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function resolveCurrentPhase() {
+        const fallback = config.activePhase || "Baseline";
+        const sched = config.phaseSchedule;
+        if (!sched || !sched.enabled || !sched.cycleStartDate) return fallback;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(sched.cycleStartDate).trim());
+        if (!m) return fallback;
+        const startMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        const now = new Date();
+        const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const daysPerPhase = Math.max(1, Number(sched.daysPerPhase) || 7);
+        const phases = Array.isArray(sched.phases) && sched.phases.length > 0
+          ? sched.phases
+          : ["Baseline", "Intervention", "Re-Audit", "Sustainment"];
+        const diffDays = Math.floor((todayMs - startMs) / 86400000);
+        if (diffDays <= 0) return phases[0];
+        return phases[Math.min(Math.floor(diffDays / daysPerPhase), phases.length - 1)] || fallback;
+      }
+
+      function render(moduleId) {
+        const mod = config.modules.find((m) => m.id === moduleId) || config.modules[0];
+        const currentPhase = resolveCurrentPhase();
+        document.title = `${mod.id}: ${mod.title} — Bedside Card & Tally`;
+
+        const modeAChecks = mod.modes.modeA.checks
+          .map((c) => `<li><span class="check-id">${esc(c.id)}</span><span>${esc(c.text)}</span></li>`)
+          .join("");
+
+        const modeBSections = (mod.modes.modeB || [])
+          .map((sub) => {
+            const items = sub.checks
+              .map((c) => `<li><span class="check-id">${esc(c.id)}</span><span>${esc(c.text)}</span></li>`)
+              .join("");
+            return `<div class="submode-heading">${esc(sub.label)} (${esc(sub.subMode)})</div><ul class="check-list">${items}</ul>`;
+          })
+          .join("");
+
+        const rulesHtml = (mod.standardCard.rules || [])
+          .map((r) => `<li>${esc(r)}</li>`)
+          .join("");
+
+        const refsHtml = (mod.standardCard.references || [])
+          .map((r) => `<li>${esc(r)}</li>`)
+          .join("");
+
+        const barriersLegend = (config.barriers || [])
+          .map((b) => `${esc(b.code.split("_")[0])} = ${esc(b.label)}`)
+          .join(" &nbsp;|&nbsp; ");
+
+        document.getElementById("page-1").innerHTML = `
+          <header class="p1-header">
+            <div>
+              <div class="p1-kicker">Ward Focus-Cycle QI • Bedside Standard Card • Phase: ${esc(currentPhase)}</div>
+              <h1 class="p1-title">${esc(mod.id)}: ${esc(mod.title)}</h1>
+              <div class="p1-goal"><strong>Goal:</strong> ${esc(mod.standardCard.goal)}</div>
+            </div>
+            <div class="pin-box">
+              <div class="pin-label">Ward PIN</div>
+              <div class="pin-value">____</div>
+              <div class="pin-hint">Write current PIN on laminate</div>
+            </div>
+          </header>
+          <div class="modes-grid">
+            <div class="mode-card">
+              <div class="mode-card-header"><span>Mode A — ${esc(mod.modes.modeA.label)}</span><span>${esc(mod.modes.modeA.subMode)}</span></div>
+              <ul class="check-list">${modeAChecks}</ul>
+            </div>
+            <div class="mode-card">
+              <div class="mode-card-header"><span>Mode B — Procedure Spot-Check</span><span>Direct Obs</span></div>
+              ${modeBSections}
+            </div>
+          </div>
+          <h2 class="section-title">Clinical Standard Rules</h2>
+          <ol class="rules-list">${rulesHtml}</ol>
+          <div class="scoring-box">
+            <h2 class="section-title">Scoring Rules</h2>
+            <div class="scoring-grid">
+              <div><strong>Y (Yes):</strong> Standard met completely.</div>
+              <div><strong>N (No):</strong> Not met — record Barrier (B1–B4).</div>
+              <div><strong>E (Equip N/A):</strong> Supply/tool unavailable — record Barrier (B1).</div>
+              <div><strong>C (Contraindicated / Not Obs):</strong> Excluded from denominator.</div>
+            </div>
+            <p style="font-size:7.6pt;margin-top:2px;">${esc(mod.standardCard.scoringNotes)}</p>
+            <div class="zero-phi-strip">ZERO PHI: Do NOT record patient names, UHID/CR/MRN numbers, bed numbers, or staff names.</div>
+          </div>
+          <div class="refs-box">
+            <strong>References:</strong>
+            <ul style="margin:2px 0 0;padding-left:14px;">${refsHtml}</ul>
+          </div>
+          <footer class="sheet-footer">
+            <span>Ward Focus-Cycle QI • Generated from live modules.json</span>
+            <span>Page 1 of 2 • ${esc(mod.id)}</span>
+          </footer>
+        `;
+
+        const rows = Array.from({ length: 25 }, (_, i) => `
+          <tr>
+            <td><strong>${i + 1}</strong></td><td></td><td></td><td></td><td></td>
+            <td></td><td></td><td></td><td></td><td></td><td></td><td>&#9744;</td>
+          </tr>
+        `).join("");
+
+        document.getElementById("page-2").innerHTML = `
+          <header class="p1-header">
+            <div>
+              <h1 class="p1-title">${esc(mod.id)} — Paper Backup Tally Sheet</h1>
+              <p style="font-size:7.8pt;color:#374151;">Use during downtime • Transcribe using "Paper Backup Sheet" toggle in app &amp; tick Entered • ZERO PHI</p>
+            </div>
+            <div style="font-size:8pt;font-weight:700;text-align:right;line-height:1.6;">
+              <div>Ward / Unit: ______________________</div>
+              <div>Phase: &#9744; Baseline &nbsp; &#9744; Intervention / Re-Audit</div>
+              <div>Week Starting: ____ / ____ / 20____</div>
+            </div>
+          </header>
+          <div class="legend-bar">
+            <div><strong>Checks:</strong> Y = Yes &nbsp;|&nbsp; N = No (Barrier req.) &nbsp;|&nbsp; E = Equip N/A (B1 req.) &nbsp;|&nbsp; C = Contraindicated / Not Obs</div>
+            <div><strong>Barriers (B1–B4):</strong> ${barriersLegend}</div>
+          </div>
+          <table class="tally-table">
+            <thead>
+              <tr>
+                <th style="width:4.5%">#</th><th style="width:8.5%">Date</th><th style="width:7%">Shift<br>(M/E/N)</th>
+                <th style="width:7.5%">Role<br>(Res/NO)</th><th style="width:9%">Mode</th>
+                <th style="width:5%">C1</th><th style="width:5%">C2</th><th style="width:5%">C3</th><th style="width:5%">C4</th>
+                <th style="width:9%">Barrier<br>(B1–B4)</th><th style="width:27.5%">Operational Note (Zero PHI)</th>
+                <th style="width:7%">Entered</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <footer class="sheet-footer" style="margin-top:auto;">
+            <span>Ward Focus-Cycle QI • Paper Backup Tally Sheet (Zero PHI)</span>
+            <span>Page 2 of 2 • ${esc(mod.id)}</span>
+          </footer>
+        `;
+      }
+
+      select.addEventListener("change", () => render(select.value));
+      render(select.value);
+    })();
+  </script>
+</body>
+</html>

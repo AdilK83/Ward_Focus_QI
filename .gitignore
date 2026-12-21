@@ -1,0 +1,10 @@
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+
+# Private backend script (keep out of public repo; paste into Google Apps Script)
+Code.gs
+
+# Internal executive docs & local print/QR assets (may contain internal URLs/PINs)
+*.pdf
+Ward_QR_PNG/

@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0F766E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ward QI">
   <title>Ward Focus-Cycle QI Tracker</title>
+  <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -20,7 +24,7 @@
 
   <!-- App Shell -->
   <div class="app-shell">
-    <!-- Compact Sticky Header -->
+    <!-- Compact Header -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand-group">
@@ -30,11 +34,21 @@
         <div class="header-actions">
           <button
             type="button"
+            id="btn-theme-toggle"
+            class="btn-ghost"
+            aria-label="Toggle night mode"
+            aria-pressed="false"
+            title="Night Mode"
+          >
+            Night
+          </button>
+          <button
+            type="button"
             id="btn-standard-card"
             class="btn-ghost"
             aria-haspopup="dialog"
           >
-            Standard Card
+            Standard
           </button>
           <button
             type="button"
@@ -42,17 +56,18 @@
             class="btn-ghost"
             aria-haspopup="dialog"
           >
-            Change PIN
+            PIN
           </button>
         </div>
       </div>
 
-      <!-- Sticky Module + Mode Strip -->
+      <!-- Module + Mode Strip -->
       <div class="context-bar">
         <div class="module-row">
           <div class="module-identity">
             <span id="active-module-badge" class="module-badge">ETT_01</span>
             <span id="active-phase-pill" class="phase-pill">Baseline</span>
+            <span id="shift-tally" class="shift-tally hidden" aria-live="polite">0 logged</span>
           </div>
           <label class="module-switch-wrap">
             <span class="sr-only">Switch Module</span>
@@ -62,6 +77,11 @@
 
         <p id="active-module-title" class="module-title">Loading module configuration...</p>
 
+        <!-- Non-Active Module Notice -->
+        <div id="non-active-banner" class="non-active-banner hidden" role="status">
+          Non-active focus module (Sustainment / Spot-Check). Current ward focus is <strong id="non-active-focus-id">ETT_01</strong>.
+        </div>
+
         <!-- Mode Toggle Tabs -->
         <div class="mode-tabs" role="tablist" aria-label="Audit Mode">
           <button
@@ -70,6 +90,7 @@
             class="mode-tab active"
             role="tab"
             aria-selected="true"
+            aria-controls="checks-panel"
             data-mode="modeA"
           >
             <span class="mode-tab-main">Bedside Glance</span>
@@ -81,6 +102,7 @@
             class="mode-tab"
             role="tab"
             aria-selected="false"
+            aria-controls="checks-panel"
             data-mode="modeB"
           >
             <span class="mode-tab-main">Procedure Spot-Check</span>
@@ -113,16 +135,31 @@
               <div id="role-selector" class="seg-grid seg-grid-2" role="radiogroup" aria-label="Role"></div>
             </div>
           </div>
+
+          <!-- Optional Paper Backup Transcription Toggle -->
+          <div class="paper-entry-wrap">
+            <label class="paper-toggle-label">
+              <input type="checkbox" id="paper-entry-toggle" class="paper-checkbox">
+              <span>Transcribing from Paper Backup Sheet?</span>
+            </label>
+            <div id="paper-date-row" class="paper-date-row hidden">
+              <label for="paper-observed-date" class="meta-label">Observed Date</label>
+              <input type="date" id="paper-observed-date" class="paper-date-input">
+            </div>
+          </div>
         </section>
 
-        <!-- Sub-Mode Descriptor -->
-        <div class="section-heading-row">
-          <h2 id="checks-heading" class="section-heading">Bedside Glance Checks</h2>
-          <span id="checks-progress" class="checks-progress">0 / 4</span>
-        </div>
+        <!-- Checks Tabpanel -->
+        <div id="checks-panel" role="tabpanel" aria-labelledby="tab-mode-a">
+          <!-- Sub-Mode Descriptor -->
+          <div class="section-heading-row">
+            <h2 id="checks-heading" class="section-heading">Bedside Glance Checks</h2>
+            <span id="checks-progress" class="checks-progress">0 / 4</span>
+          </div>
 
-        <!-- 4 Binary Check Cards -->
-        <section id="checks-container" class="checks-list" aria-label="Audit Checks"></section>
+          <!-- 4 Binary Check Cards -->
+          <section id="checks-container" class="checks-list" aria-label="Audit Checks"></section>
+        </div>
 
         <!-- Conditional Barrier Selector -->
         <section id="barrier-section" class="card barrier-card hidden" aria-label="Primary Barrier">
@@ -146,8 +183,11 @@
             class="note-input"
             maxlength="140"
             autocomplete="off"
-            placeholder="Concrete friction only (e.g., crank jammed, 12 Fr catheter out of stock)"
+            placeholder="Concrete friction only (e.g., crank jammed, 10 Fr catheter out of stock)"
           >
+          <div id="phi-warning" class="phi-warning hidden" role="alert">
+            <span id="phi-warning-text">Possible patient/bed identifier detected. Remove UHID, bed numbers, or names before logging.</span>
+          </div>
         </section>
 
         <!-- Submit Area -->
